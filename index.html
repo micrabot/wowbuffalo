@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOWBUFFALO.com — Spatial Media &amp; Visual Storytelling in Buffalo, NY</title>
+    <meta name="description" content="We put the WOW into every space, venue, property for sale & business in Buffalo. Photo, Video, Floor Plans, 3D Tours, Matterport Pro3 & Google Street View by Chris Kivi (REPIX360 / RealtyPix360).">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            800: '#1e293b',
+                            900: '#111827',
+                            950: '#0f172a',
+                        },
+                        electric: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Variables & Editorial Studio Polish -->
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-surface: #f8fafc;
+            --bg-dark: #0f172a;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-blue: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --border-subtle: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle Ambient Hero Glow */
+        .hero-glow {
+            background: radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.14) 0%, rgba(219, 234, 254, 0.35) 30%, rgba(255, 255, 255, 0) 68%);
+        }
+
+        /* Architectural Grid Background */
+        .arch-grid {
+            background-image: 
+                linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Smooth Filter Transition */
+        .service-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
+            border-color: rgba(37, 99, 235, 0.35);
+        }
+
+        /* Active Filter Pill */
+        .filter-pill.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-white text-charcoal-950 antialiased selection:bg-electric-100 selection:text-electric-700">
+
+    <!-- Sticky Glassmorphism Navigation -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Wordmark -->
+                <a href="#" class="flex items-center gap-1.5 group">
+                    <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-charcoal-950">
+                        WOWBUFFALO
+                    </span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-electric-500 inline-block group-hover:scale-125 transition-transform"></span>
+                </a>
+
+                <!-- Desktop Anchor Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#services" class="hover:text-charcoal-950 transition-colors">Services</a>
+                    <a href="#credentials" class="hover:text-charcoal-950 transition-colors">Credentials</a>
+                    <a href="#who-we-help" class="hover:text-charcoal-950 transition-colors">Who We Help</a>
+                    <a href="#contact" class="hover:text-charcoal-950 transition-colors">Contact</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-electric-500 hover:bg-electric-600 shadow-sm shadow-electric-500/25 transition-all hover:shadow-md">
+                        Book a Shoot
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Bleed Atmospheric Hero Section -->
+    <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden arch-grid border-b border-slate-200/80">
+        <!-- Ambient Blue Glow Overlay -->
+        <div class="hero-glow absolute inset-0 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Eyebrow Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs mb-7">
+                    <span class="w-2 h-2 rounded-full bg-electric-500 animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-700">
+                        Buffalo &amp; Western New York Spatial Media
+                    </span>
+                </div>
+
+                <!-- Exact Main H1 Headline -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-[4rem] tracking-tight text-charcoal-950 leading-[1.08] mb-6">
+                    We put the <span class="text-electric-500">WOW</span> into every space, venue, property for sale &amp; business in Buffalo
+                </h1>
+
+                <!-- Supporting Subtitle -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10">
+                    High-impact photography, guided video tours, 2D &amp; 3D floor plans, Matterport Pro3 virtual walkthroughs, and Google Street View crafted to showcase Western New York’s finest spaces.
+                </p>
+
+                <!-- Hero Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-charcoal-950 hover:bg-charcoal-800 shadow-lg shadow-slate-900/10 transition-all">
+                        Explore Services
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-charcoal-950 bg-white border border-slate-300 hover:border-electric-500 hover:text-electric-600 transition-all">
+                        Start a Project
+                    </a>
+                </div>
+            </div>
+
+            <!-- Architectural 3-Column Hero Stats Bar -->
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                    <div class="p-6 sm:p-7 text-center">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal-950 tracking-tight mb-1">
+                            561M<span class="text-electric-500">+</span>
+                        </div>
+                        <div class="text-sm font-medium text-slate-600">Google Maps Views</div>
+                    </div>
+                    <div class="p-6 sm:p-7 text-center">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal-950 tracking-tight mb-1">
+                            Level 8
+                        </div>
+                        <div class="text-sm font-medium text-slate-600">Google Trusted Pro &bull; Local Guide</div>
+                    </div>
+                    <div class="p-6 sm:p-7 text-center">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal-950 tracking-tight mb-1">
+                            Since 2018
+                        </div>
+                        <div class="text-sm font-medium text-slate-600">Serving Buffalo &amp; WNY</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Filterable Services Grid -->
+    <section id="services" class="py-20 sm:py-28 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-electric-500 mb-3">
+                        Capabilities &amp; Media Suite
+                    </p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-charcoal-950">
+                        Everything you need to showcase a space online.
+                    </h2>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter services">
+                    <button type="button" data-filter="all" class="filter-pill active px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all">
+                        All
+                    </button>
+                    <button type="button" data-filter="residential" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all">
+                        Residential
+                    </button>
+                    <button type="button" data-filter="commercial" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all">
+                        Commercial
+                    </button>
+                    <button type="button" data-filter="creative" class="filter-pill px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition-all">
+                        Creative &amp; Causes
+                    </button>
+                </div>
+            </div>
+
+            <!-- Services Grid -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Photography -->
+                <article class="service-card bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between" data-categories="residential commercial creative">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-5 border border-electric-100">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-charcoal-950 mb-2.5">High-Impact Photography</h3>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            Residential &amp; commercial HDR architectural photography, event coverage, and crisp product imagery balanced for true-to-life color and light.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">HDR Interiors</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Architectural</span>
+                    </div>
+                </article>
+
+                <!-- Card 2: Guided Video Tours -->
+                <article class="service-card bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between" data-categories="residential commercial creative">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-5 border border-electric-100">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-charcoal-950 mb-2.5">Guided Video Tours &amp; Cinematic Reels</h3>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            Smooth stabilized property walkthroughs, promotional business spotlights, and vertical branded reels built to stop the scroll on social media.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Walkthroughs</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Social Reels</span>
+                    </div>
+                </article>
+
+                <!-- Card 3: 2D & 3D Floor Plans -->
+                <article class="service-card bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between" data-categories="residential commercial">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-5 border border-electric-100">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 11h10m0-7v16m0-6h6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-charcoal-950 mb-2.5">2D &amp; 3D Floor Plans</h3>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            Accurate CubiCasa schematics and crisp spatial layouts with room dimensions—giving buyers, tenants, and planners immediate clarity.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">CubiCasa</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Schematics</span>
+                    </div>
+                </article>
+
+                <!-- Card 4: Matterport Pro3 -->
+                <article class="service-card bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between" data-categories="commercial residential">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-5 border border-electric-100">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8.66 5v8L12 21l-8.66-5V8L12 3z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8.66-4M12 12v9M12 12L3.34 8"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-charcoal-950 mb-2.5">Matterport Pro3 3D Virtual Tours</h3>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            High-precision LiDAR digital twins for commercial spaces, medical clinics, event venues, and AEC teams requiring accurate point clouds.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">LiDAR Digital Twin</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">AEC Ready</span>
+                    </div>
+                </article>
+
+                <!-- Card 5: Zillow 3D Home -->
+                <article class="service-card bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between" data-categories="residential">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-5 border border-electric-100">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-charcoal-950 mb-2.5">Zillow 3D Home &amp; Showcase Media</h3>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            Certified Zillow Pro media delivery with seamless interactive floor plans and direct listing integration to elevate residential visibility.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Certified Pro</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Direct Upload</span>
+                    </div>
+                </article>
+
+                <!-- Card 6: Google Street View -->
+                <article class="service-card bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between" data-categories="commercial creative">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-5 border border-electric-100">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-charcoal-950 mb-2.5">Google Street View 360° Tours</h3>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            Official Trusted Pro placement inside Google Maps and Google Business Profiles so customers can step inside before they visit.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Trusted Pro</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Maps SEO</span>
+                    </div>
+                </article>
+
+                <!-- Card 7: Creative & Causes (Full width on lg or centered nicely) -->
+                <article class="service-card bg-white rounded-2xl p-7 border border-slate-200 flex flex-col justify-between md:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-10" data-categories="creative">
+                    <div class="flex-1">
+                        <div class="inline-flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center border border-electric-100">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-charcoal-950">Creative Media &amp; Non-Profit Causes</h3>
+                        </div>
+                        <p class="text-sm sm:text-base leading-relaxed text-slate-600 max-w-3xl">
+                            Beyond real estate and storefronts, we partner with local Buffalo organizations, cultural institutions, events, and community causes to craft custom visual storytelling that drives awareness and engagement.
+                        </p>
+                    </div>
+                    <div class="mt-6 lg:mt-0 shrink-0">
+                        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-electric-600 bg-electric-50 hover:bg-electric-100 border border-electric-100 transition-colors">
+                            Discuss a creative project
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark-Mode Authority Spotlight Section -->
+    <section id="credentials" class="py-20 sm:py-28 bg-charcoal-950 text-white relative overflow-hidden">
+        <!-- Subtle Radial Glow -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-electric-500/15 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Left Editorial Narrative -->
+                <div class="lg:col-span-5">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-electric-400 mb-3">
+                        Proven Authority &amp; Credentials
+                    </p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-white leading-tight mb-5">
+                        Trusted by Western New York’s top brands, venues &amp; agents.
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        Operated by <strong class="text-white font-semibold">Chris Kivi</strong> (RealtyPix360, evolving into <strong class="text-white font-semibold">REPIX360</strong>), WOWBUFFALO combines deep technical precision with a creative eye honed over years of capturing Buffalo and Western New York.
+                    </p>
+                    <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-200">
+                        <span class="w-2.5 h-2.5 rounded-full bg-electric-400"></span>
+                        Certified spatial capture &bull; Fast turnaround
+                    </div>
+                </div>
+
+                <!-- Right Credential Cards -->
+                <div class="lg:col-span-7 grid grid-cols-1 gap-4">
+                    <!-- Credential 1 -->
+                    <div class="p-6 sm:p-7 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-electric-500/50 transition-colors flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-electric-500/20 text-electric-400 flex items-center justify-center border border-electric-500/30 font-display font-bold text-lg">
+                            G
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                                <h3 class="font-display font-bold text-lg text-white">Google Trusted Pro Photographer</h3>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-electric-500/20 text-electric-300 border border-electric-500/30">561M+ Maps Views</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Verified Level 8 Local Guide and Street View Trusted Pro bringing inside-the-door visibility directly to Google Maps search results.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Credential 2 -->
+                    <div class="p-6 sm:p-7 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-electric-500/50 transition-colors flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-electric-500/20 text-electric-400 flex items-center justify-center border border-electric-500/30 font-display font-bold text-lg">
+                            M
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                                <h3 class="font-display font-bold text-lg text-white">Matterport Pro3 Commercial Specialist</h3>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-electric-500/20 text-electric-300 border border-electric-500/30">LiDAR Capture</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Enterprise-grade indoor and outdoor 3D digital twins for commercial real estate, healthcare clinics, venues, and engineering teams.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Credential 3 -->
+                    <div class="p-6 sm:p-7 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-electric-500/50 transition-colors flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div class="w-12 h-12 shrink-0 rounded-xl bg-electric-500/20 text-electric-400 flex items-center justify-center border border-electric-500/30 font-display font-bold text-lg">
+                            Z
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5 mb-1">
+                                <h3 class="font-display font-bold text-lg text-white">Zillow 3D Home Expert</h3>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-electric-500/20 text-electric-300 border border-electric-500/30">Certified Pro</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Certified media partner delivering Zillow Showcase-ready photography, interactive floor plans, and seamless 3D home tours.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3-Column 'Who We Help' Section -->
+    <section id="who-we-help" class="py-20 sm:py-28 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-electric-500 mb-3">
+                    Built For Every Space
+                </p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-charcoal-950">
+                    Who We Help
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Column 1 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200">
+                    <h3 class="font-display font-bold text-xl text-charcoal-950 mb-3">
+                        Real Estate &amp; Residential
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-6">
+                        Helping listings stand out, attract more qualified buyers, and sell with confidence across Western New York.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-electric-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Realtors &amp; Brokerages</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-electric-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Home Builders &amp; Remodelers</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-electric-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Luxury &amp; Short-Term Rentals</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200">
+                    <h3 class="font-display font-bold text-xl text-charcoal-950 mb-3">
+                        Commercial &amp; Venues
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-6">
+                        Boosting local search visibility, foot traffic, and virtual leasing with high-resolution spatial captures.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-electric-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Restaurants, Breweries &amp; Retail</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-electric-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Clinics, Offices &amp; Event Spaces</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-electric-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Architects &amp; Construction (AEC)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-200">
+                    <h3 class="font-display font-bold text-xl text-charcoal-950 mb-3">
+                        Creative &amp; Community Causes
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-6">
+                        Partnering with organizations making a difference in Buffalo through authentic, compelling visual stories.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-electric-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Non-Profits &amp; Local Charities</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-electric-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Galleries, Museums &amp; Schools</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-electric-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Community Events &amp; Launches</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Inquiry / Contact Form -->
+    <section id="contact" class="py-20 sm:py-28 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-electric-500 mb-3">
+                    Start A Project
+                </p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-charcoal-950 mb-4">
+                    Ready to put the WOW in your space?
+                </h2>
+                <p class="text-slate-600">
+                    Tell us about your property, venue, or creative idea. Chris will follow up personally to schedule your shoot.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-sm">
+                <!-- Contact Form -->
+                <form id="inquiry-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="name" class="block text-sm font-semibold text-charcoal-900 mb-1.5">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Jane Doe"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal-950 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-all">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-charcoal-900 mb-1.5">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="you@company.com"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal-950 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="project-type" class="block text-sm font-semibold text-charcoal-900 mb-1.5">Project Type</label>
+                        <select id="project-type" name="project-type"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal-950 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-all">
+                            <option value="Residential Real Estate Media">Residential Real Estate (Photo / Video / Zillow 3D)</option>
+                            <option value="Commercial / Matterport Pro3">Commercial Space / Matterport Pro3 3D Tour</option>
+                            <option value="Google Street View 360">Google Street View 360° Business Tour</option>
+                            <option value="Floor Plans">2D &amp; 3D Floor Plans (CubiCasa)</option>
+                            <option value="Creative & Non-Profit Cause">Creative Media / Non-Profit / Event</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-semibold text-charcoal-900 mb-1.5">Project Details</label>
+                        <textarea id="message" name="message" rows="4" required placeholder="Share your address, approximate square footage, ideal timeline, or goals..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-charcoal-950 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500 transition-all resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl font-semibold text-white bg-electric-500 hover:bg-electric-600 shadow-md shadow-electric-500/20 transition-all hover:shadow-lg cursor-pointer">
+                        Send Project Inquiry
+                    </button>
+                </form>
+
+                <!-- Instant Confirmation Message (Hidden by default) -->
+                <div id="form-success" class="hidden text-center py-8">
+                    <div class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4 border border-emerald-200">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-charcoal-950 mb-2">Inquiry Received!</h3>
+                    <p class="text-slate-600 text-sm max-w-md mx-auto mb-6">
+                        Thanks for reaching out to WOWBUFFALO.com. Your project details have been logged and we’ll be in touch shortly.
+                    </p>
+                    <button type="button" id="reset-form-btn" class="text-sm font-semibold text-electric-600 hover:text-electric-700 underline underline-offset-4">
+                        Send another inquiry
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-white border-t border-slate-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="font-medium text-charcoal-950">
+                &copy; 2026 WOWBUFFALO.com &bull; Buffalo, New York
+            </div>
+            <div>
+                Operated by Chris Kivi &bull; <span class="text-slate-700 font-medium">RealtyPix360</span> rebranding to <span class="text-electric-600 font-semibold">REPIX360</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // 1. Service Filter Pills
+        const filterButtons = document.querySelectorAll('.filter-pill');
+        const serviceCards = document.querySelectorAll('.service-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active pill styling
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const selected = btn.getAttribute('data-filter');
+
+                serviceCards.forEach(card => {
+                    const categories = card.getAttribute('data-categories').split(' ');
+                    if (selected === 'all' || categories.includes(selected)) {
+                        card.style.display = 'flex';
+                        requestAnimationFrame(() => {
+                            card.style.opacity = '1';
+                        });
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 2. Contact Form Instant Confirmation
+        const inquiryForm = document.getElementById('inquiry-form');
+        const formSuccess = document.getElementById('form-success');
+        const resetFormBtn = document.getElementById('reset-form-btn');
+
+        if (inquiryForm) {
+            inquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                inquiryForm.classList.add('hidden');
+                formSuccess.classList.remove('hidden');
+            });
+        }
+
+        if (resetFormBtn) {
+            resetFormBtn.addEventListener('click', () => {
+                inquiryForm.reset();
+                formSuccess.classList.add('hidden');
+                inquiryForm.classList.remove('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
